@@ -93,7 +93,7 @@ A single space between the class bracket and the content, or before the closing 
 
 ### 2.1 Where the code lives
 
-The system is implemented in the `/* === SPAN TAGS === */` section of `scripts/scripts.js`. Two functions are exported:
+The system is implemented in the `/* === BRACKET TAGS === */` section of `scripts/scripts.js`. Two functions are exported:
 
 | Export | Purpose |
 |--------|---------|
