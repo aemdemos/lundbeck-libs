@@ -4,7 +4,7 @@ function createFieldWrapper(fd) {
   const fieldWrapper = document.createElement('div');
   if (fd.Style) fieldWrapper.className = fd.Style;
   fieldWrapper.classList.add('field-wrapper', `${fd.Type}-wrapper`);
-
+  // eslint-disable-next-line secure-coding/no-ldap-injection -- DOMTokenList.add() for CSS classes, not an LDAP operation
   fieldWrapper.dataset.fieldset = fd.Fieldset;
 
   return fieldWrapper;
