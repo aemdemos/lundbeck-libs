@@ -28,7 +28,7 @@
         {
           "component": "text",
           "name": "url",
-          "label": "Fragment URL Text"
+          "label": "FragmentURL Text"
         }
       ]
     }
