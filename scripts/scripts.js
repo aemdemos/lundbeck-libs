@@ -335,7 +335,7 @@ export function decorateSections(main) {
     let defaultContent = false;
     // Snapshot children so moving nodes during iteration doesn't invalidate indices
     const sectionChildren = [...section.children].slice(0, MAX_SECTION_CHILDREN);
-    for (const e of sectionChildren) {
+    sectionChildren.forEach((e) => {
       // from the da boilerplate
       if (e.classList.contains('richtext')) {
         e.removeAttribute('class');
@@ -352,7 +352,7 @@ export function decorateSections(main) {
         if (defaultContent) wrapper.classList.add('default-content-wrapper');
       }
       wrappers.at(-1)?.append(e);
-    }
+    });
 
     // Add wrapped content back
     wrappers.forEach((wrapper) => section.append(wrapper));
@@ -560,13 +560,10 @@ const ALIGNMENT_CLASSES = new Set(['center', 'left', 'right']);
 
 const SPAN_TAG_SELECTOR = 'h1, h2, h3, h4, h5, h6, p, li';
 
-// eslint-disable-next-line sonarjs/slow-regex
 const SPLIT_OPEN_RE = /\[\[([a-z0-9,-]+)\]\s*$/;
 
-// eslint-disable-next-line sonarjs/slow-regex
-const SPAN_TAG_RE = /\[\[([^\]]+)\]([^\]]*)\]/g;
+const SPAN_TAG_RE = /\[\[(?=([^\]]+))\1\](?=([^\]]*))\2\]/g;
 
-// eslint-disable-next-line sonarjs/slow-regex
 const TOOLTIP_OPEN_RE = /\[\[tooltip\]\s*$/;
 
 const NESTED_SECTION_RE = /\[#([^\]]+)\]/g;
