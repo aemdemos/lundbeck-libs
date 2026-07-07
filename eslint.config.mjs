@@ -15,7 +15,7 @@ export default [
   {
     plugins: { xwalk },
     rules: {
-      'xwalk/max-cells': ['error', { '*': 4 }],
+      'xwalk/max-cells': ['error', { '*': 6 }],
       'xwalk/no-duplicate-fields': 'error',
       'xwalk/invalid-field-name': 'error',
       'xwalk/no-orphan-collapsible-fields': 'error',
