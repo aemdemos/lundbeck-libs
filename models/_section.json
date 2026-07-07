@@ -49,7 +49,6 @@
           "valueType": "string",
           "name": "background-image",
           "label": "Background Image",
-          "description": "Background image of the section, displayed on top of the background color if specified",
           "multi": false
         },
         {

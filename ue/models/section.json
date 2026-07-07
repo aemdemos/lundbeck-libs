@@ -36,11 +36,43 @@
           "description": "use hex (e.g. #000000), RGB (e.g. rgb(0, 0, 0)) html color names or css tokens"
         },
         {
-          "component": "text",
+          "component": "reference",
           "valueType": "string",
           "name": "background-image",
           "label": "Background Image",
-          "description": "Background image of the section, displayed on top of the background color if specified",
+          "description": "Background image of the section, displayed on top of the background color if specified. Up to 5 breakpoints, mobile size first.",
+          "multi": false
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "background-image-2",
+          "label": "Background Image (768px+)",
+          "description": "Art-direction rendition shown at viewports 768px and wider",
+          "multi": false
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "background-image-3",
+          "label": "Background Image (992px+)",
+          "description": "Art-direction rendition shown at viewports 992px and wider",
+          "multi": false
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "background-image-4",
+          "label": "Background Image (1200px+)",
+          "description": "Art-direction rendition shown at viewports 1200px and wider",
+          "multi": false
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "background-image-5",
+          "label": "Background Image (1600px+)",
+          "description": "Art-direction rendition shown at viewports 1600px and wider",
           "multi": false
         }
       ]
@@ -53,6 +85,7 @@
         "accordion",
         "cards",
         "carousel",
+        "card-carousel",
         "columns",
         "embed",
         "fragment",
