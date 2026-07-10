@@ -166,7 +166,10 @@ export function collectBlockCellImageSources(cell) {
 }
 
 /**
- * One &lt;picture&gt; with art-direction sources (different assets per viewport), same URL pattern as `createOptimizedPicture`.
+ * One &lt;picture&gt; with art-direction sources (different authored assets per viewport).
+ * Each breakpoint is already a distinct DA-authored rendition, so — unlike
+ * `createOptimizedPicture` — no webp alternate is generated per breakpoint; only the
+ * originally authored format is used, one &lt;source&gt; per breakpoint.
  * @param {{ src: string, alt: string }[]} sources 2–5 entries
  * @param {boolean} eager loading on the fallback &lt;img&gt;
  * @returns {HTMLPictureElement}
@@ -182,19 +185,13 @@ export function createArtDirectionPicture(sources, eager) {
     const ext = pathname.split('.').pop();
     const { media, width } = getArtDirectionSourceMeta(i);
 
-    const webp = document.createElement('source');
-    webp.setAttribute('media', media);
-    webp.setAttribute('type', 'image/webp');
-    webp.setAttribute('srcset', `${origin}${pathname}?width=${width}&format=webply&optimize=medium`);
-    picture.append(webp);
-
-    const fallback = document.createElement('source');
-    fallback.setAttribute('media', media);
-    fallback.setAttribute(
+    const source = document.createElement('source');
+    source.setAttribute('media', media);
+    source.setAttribute(
       'srcset',
       `${origin}${pathname}?width=${width}&format=${ext}&optimize=medium`,
     );
-    picture.append(fallback);
+    picture.append(source);
   }
 
   const defaultSrc = capped[0].src;
