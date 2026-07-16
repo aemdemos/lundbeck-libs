@@ -139,9 +139,26 @@ function getArtDirectionSourceMeta(imageIndex) {
 }
 
 /**
- * Walks a block image cell in document order; collects up to five `{ src, alt }` entries.
+ * Nearest ancestor `<a href>` between `el` and `root` (exclusive), or `null`.
+ * @param {Element} el
+ * @param {Element} root
+ * @returns {HTMLAnchorElement|null}
+ */
+function findWrappingLink(el, root) {
+  let node = el.parentElement;
+  while (node && node !== root) {
+    if (node.matches('a[href]')) return node;
+    node = node.parentElement;
+  }
+  return null;
+}
+
+/**
+ * Walks a block image cell in document order; collects up to five `{ src, alt, link }` entries.
+ * `link` (the wrapping `<a>`, if any) is only captured for the first entry — links wrapping
+ * any other picture/img are ignored.
  * @param {HTMLElement} cell
- * @returns {{ src: string, alt: string }[]}
+ * @returns {{ src: string, alt: string, link: HTMLAnchorElement|null }[]}
  */
 export function collectBlockCellImageSources(cell) {
   const out = [];
@@ -152,11 +169,13 @@ export function collectBlockCellImageSources(cell) {
       if (el.matches('picture')) {
         const img = el.querySelector('img[src]');
         if (img) {
-          out.push({ src: img.src, alt: img.getAttribute('alt') ?? '' });
+          const link = out.length === 0 ? findWrappingLink(el, cell) : null;
+          out.push({ src: img.src, alt: img.getAttribute('alt') ?? '', link });
         }
       } else if (el.matches('img[src]')) {
         if (!el.closest('picture')) {
-          out.push({ src: el.src, alt: el.getAttribute('alt') ?? '' });
+          const link = out.length === 0 ? findWrappingLink(el, cell) : null;
+          out.push({ src: el.src, alt: el.getAttribute('alt') ?? '', link });
         }
       } else {
         walk(el);
@@ -244,18 +263,23 @@ export function buildPictureContentFromImageCell(cell, options = {}) {
     return frag;
   }
 
-  if (sources.length === 1) {
-    frag.append(
-      createOptimizedPicture(
-        sources[0].src,
-        sources[0].alt,
-        eagerSingle,
-        singlePictureBreakpoints,
-      ),
-    );
-    return frag;
+  const picture = sources.length === 1
+    ? createOptimizedPicture(
+      sources[0].src,
+      sources[0].alt,
+      eagerSingle,
+      singlePictureBreakpoints,
+    )
+    : createArtDirectionPicture(sources, eagerArtDirection);
+
+  const { link } = sources[0];
+  if (link) {
+    const anchor = link.cloneNode(false);
+    anchor.append(picture);
+    frag.append(anchor);
+  } else {
+    frag.append(picture);
   }
 
-  frag.append(createArtDirectionPicture(sources, eagerArtDirection));
   return frag;
 }
